@@ -1,10 +1,10 @@
-load("@npm//@bazel/concatjs:index.bzl", "ts_declaration", "ts_library")
+load("@npm//@bazel/concatjs:index.bzl", "ts_library")
+load("@npm//@bazel/rollup:index.bzl", "rollup_bundle")
 
 # load("//third_party/bazel_rules/rules_cc/cc:cc_binary.bzl", "cc_binary")
 # load("//third_party/bazel_rules/rules_cc/cc:cc_library.bzl", "cc_library")
 # load("//third_party/bazel_rules/rules_cc/cc:cc_test.bzl", "cc_test")
-load("@rules_wasm//wasm:defs.bzl", "wasm_cc_binary")
-load("//tools/build_defs/js:rules.bzl", "js_binary")
+load("@emsdk//emscripten_toolchain:wasm_rules.bzl", "wasm_cc_binary")
 load(":build_defs.bzl", "wasm_cc_library", "wasm_cc_test")
 
 package(default_visibility = ["//third_party/xprof/frontend:__subpackages__"])
@@ -172,30 +172,31 @@ cc_binary(
 wasm_cc_binary(
     name = "trace_viewer_v2_wasm",
     cc_target = ":trace_viewer_v2",
-    generate_ts_defs = "embind",
 )
 
-ts_declaration(
-    name = "wasm_declared_types",
-    srcs = [":trace_viewer_v2_wasm/trace_viewer_v2.d.ts"],
-    deps = ["//third_party/javascript/typings/emscripten"],
-)
+
 
 ts_library(
     name = "app_bundle_ts",
     srcs = ["main.ts"],
     deps = [
-        ":wasm_declared_types",
-        "//third_party/javascript/webgpu_types",
+        "@npm//@types/emscripten",
+        "@npm//@webgpu/types",
     ],
+    visibility = ["//frontend:__subpackages__"],
 )
 
-JS_COMPILER_FLAGS = []
-
-js_binary(
+rollup_bundle(
     name = "app_bundle",
-    defs = JS_COMPILER_FLAGS + [],
-    deps = [":app_bundle_ts"],
+    config_file = "//:rollup.config.js",
+    entry_point = "main.ts",
+    format = "iife",
+    link_workspace_root = True,
+    deps = [
+        ":app_bundle_ts",
+        "@npm//@rollup/plugin-commonjs",
+        "@npm//@rollup/plugin-node-resolve",
+    ],
 )
 
 filegroup(

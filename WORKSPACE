@@ -308,11 +308,11 @@ http_archive(
     urls = ["https://github.com/google/perfetto/archive/refs/tags/v53.0.tar.gz"],
 )
 
+
 http_archive(
     name = "emsdk",
-    build_file_content = "exports_files([\"deps.bzl\", \"emscripten_deps.bzl\", \"toolchains.bzl\"])",
     sha256 = "2d3292d508b4f5477f490b080b38a34aaefed43e85258a1de72cb8dde3f8f3af",
-    strip_prefix = "emsdk-4.0.6",
+    strip_prefix = "emsdk-4.0.6/bazel",
     urls = ["https://github.com/emscripten-core/emsdk/archive/4.0.6.tar.gz"],
 )
 

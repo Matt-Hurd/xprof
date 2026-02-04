@@ -1,10 +1,9 @@
 """
 This module contains global variables and configurations used in the BUILD files.
 """
-
-load("//third_party/bazel_rules/rules_cc/cc:cc_library.bzl", "cc_library")
-load("//third_party/bazel_rules/rules_cc/cc:cc_test.bzl", "cc_test")
-load("//third_party/bazel_rules/rules_wasm/wasm:defs.bzl", "wasm_web_test")
+# load("//third_party/bazel_rules/rules_cc/cc:cc_library.bzl", "cc_library")
+# load("//third_party/bazel_rules/rules_cc/cc:cc_test.bzl", "cc_test")
+# load("//third_party/bazel_rules/rules_wasm/wasm:defs.bzl", "wasm_web_test")
 
 # Tags to apply to targets that are part of the WASM build and cannot be built with standard tools.
 # This includes libraries, binaries, and tests that will be run in a WASM environment.
@@ -28,7 +27,7 @@ def wasm_cc_test(name, srcs, deps = [], copts = [], linkopts = TEST_LINKOPTS, **
       linkopts: The link options for the test.
       **kwargs: Additional arguments to pass to the cc_test.
     """
-    cc_test(
+    native.cc_test(
         name = name + "_cc",
         srcs = srcs,
         copts = copts,
@@ -45,7 +44,7 @@ def wasm_cc_library(name, **kwargs):
       name: The name of the library.
       **kwargs: Additional arguments to pass to the cc_library.
     """
-    cc_library(
+    native.cc_library(
         name = name,
         tags = WASM_TAGS,
         **kwargs

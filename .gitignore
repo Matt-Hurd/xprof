@@ -28,3 +28,4 @@ MODULE.bazel.lock
 /lib/
 /share/
 
+node_modules/
